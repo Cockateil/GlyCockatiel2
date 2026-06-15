@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlyCockatiel — Lab Bench Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   GlyCockatiel — palette pulled straight from the logo:
+   deep indigo bg, golden crest, orange cheek, purple "ゴ" aura,
+   parchment paper for the reading surface.
+   ============================================================ */
+:root{
+  --ink:#14182b;          /* app background (deep indigo navy) */
+  --ink-soft:#1d2440;     /* header / nav / dark surfaces      */
+  --ink-line:#2c3458;     /* borders on dark                   */
+  --paper:#efe6d0;        /* parchment content background      */
+  --paper-2:#f8f2e4;      /* card surface (lighter parchment)  */
+  --paper-line:#d8c9a4;   /* borders on paper                  */
+  --text:#1f232e;         /* primary text on paper             */
+  --text-dim:#6f6750;     /* muted text on paper               */
+  --text-inv:#ece0c4;     /* text on dark                      */
+  --text-inv-dim:#9a96a8; /* muted text on dark                */
+  --crest:#f0b81f;        /* golden yellow — primary accent    */
+  --crest-deep:#c79813;
+  --cheek:#df471b;        /* orange-red — secondary accent     */
+  --aura:#6a4a9e;         /* purple — the ゴゴゴ                */
+  --radius:14px;
+  --shadow:0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(20,24,43,.45);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  background:var(--ink);
+  color:var(--text);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:"IBM Plex Mono",monospace;font-variant-ligatures:none;}
+
+/* ---------- App bar ---------- */
+.appbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--ink-soft);
+  border-bottom:1px solid var(--ink-line);
+  overflow:hidden;
+}
+/* faint "ゴ" aura behind the header — the one bold flourish */
+.appbar::before,.appbar::after{
+  content:"ゴ";
+  position:absolute;
+  font-family:"Bricolage Grotesque",sans-serif;
+  font-weight:800;
+  color:var(--aura);
+  opacity:.16;
+  pointer-events:none;
+  line-height:1;
+}
+.appbar::before{font-size:150px;top:-34px;right:8%;transform:rotate(-8deg);}
+.appbar::after{font-size:96px;bottom:-30px;right:24%;transform:rotate(6deg);opacity:.10;}
+.appbar-inner{
+  max-width:1040px;margin:0 auto;padding:16px 22px;
+  display:flex;align-items:center;gap:16px;position:relative;z-index:1;flex-wrap:wrap;
+}
+.logo{
+  width:58px;height:58px;border-radius:50%;flex:none;
+  background-image:url("assets/logo.jpg");background-size:cover;background-position:center 38%;
+  border:2px solid var(--crest);
+  box-shadow:0 0 0 3px rgba(240,184,31,.18);
+}
+.brand{display:flex;flex-direction:column;line-height:1.05;}
+.brand h1{
+  margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:26px;letter-spacing:-.01em;color:var(--text-inv);
+}
+.brand h1 .gly{color:var(--crest);}
+.brand h1 .cck{color:var(--cheek);}
+.brand .tag{
+  font-size:12px;color:var(--text-inv-dim);letter-spacing:.14em;
+  text-transform:uppercase;margin-top:3px;
+}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:4px;margin-left:auto;background:rgba(0,0,0,.18);
+  padding:4px;border-radius:11px;border:1px solid var(--ink-line);}
+.tab{
+  appearance:none;border:none;cursor:pointer;
+  font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:14px;
+  color:var(--text-inv-dim);background:transparent;
+  padding:9px 16px;border-radius:8px;transition:.16s;white-space:nowrap;
+}
+.tab:hover{color:var(--text-inv);}
+.tab.active{background:var(--crest);color:#2a2105;}
+.tab:focus-visible{outline:2px solid var(--crest);outline-offset:2px;}
+
+/* ---------- Page body ---------- */
+.sheet{
+  background:var(--paper);
+  min-height:calc(100vh - 92px);
+  border-top:3px solid var(--crest);
+}
+.wrap{max-width:1040px;margin:0 auto;padding:30px 22px 64px;}
+
+/* ---------- Selector bar ---------- */
+.selector{
+  display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;
+  margin-bottom:26px;
+}
+.field{display:flex;flex-direction:column;gap:6px;min-width:260px;}
+.field label{
+  font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--text-dim);
+}
+.select-shell{position:relative;}
+.select-shell::after{
+  content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;
+  border-right:2px solid var(--text-dim);border-bottom:2px solid var(--text-dim);
+  transform:translateY(-65%) rotate(45deg);pointer-events:none;
+}
+select{
+  appearance:none;width:100%;
+  font-family:"IBM Plex Sans",sans-serif;font-size:16px;font-weight:600;color:var(--text);
+  background:var(--paper-2);
+  border:1.5px solid var(--paper-line);border-radius:11px;
+  padding:13px 42px 13px 16px;cursor:pointer;transition:.16s;
+}
+select:hover{border-color:var(--crest-deep);}
+select:focus-visible{outline:2px solid var(--crest);outline-offset:1px;border-color:var(--crest);}
+
+/* ---------- Experiment heading ---------- */
+.exp-head{margin-bottom:22px;}
+.exp-head h2{
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:32px;letter-spacing:-.02em;margin:0 0 4px;color:var(--text);
+}
+.exp-head .sub{color:var(--text-dim);font-size:15px;margin:0;}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:600;
+  background:var(--paper-2);border:1.5px solid var(--paper-line);
+  border-radius:999px;padding:6px 13px;color:var(--text);
+}
+.chip svg{width:14px;height:14px;}
+.chip .lab{color:var(--text-dim);font-weight:500;}
+
+/* ---------- Reagent (buffer) cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;}
+.card{
+  background:var(--paper-2);border:1.5px solid var(--paper-line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+}
+.card-top{
+  padding:16px 18px 14px;border-bottom:1.5px solid var(--paper-line);
+  display:flex;align-items:flex-start;gap:10px;
+}
+.card-top .name{
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:18px;
+  line-height:1.2;color:var(--text);margin:0;flex:1;
+}
+.badges{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none;}
+.badge{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+  padding:3px 9px;border-radius:7px;white-space:nowrap;
+}
+.badge.stock{background:var(--crest);color:#2a2105;}
+.badge.vol{background:#e8dcc0;color:var(--text);border:1px solid var(--paper-line);}
+
+table.recipe{width:100%;border-collapse:collapse;font-size:14px;}
+table.recipe th{
+  text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text-dim);
+  padding:10px 18px;background:rgba(0,0,0,.025);
+}
+table.recipe th.num,table.recipe td.num{text-align:right;}
+table.recipe td{
+  padding:11px 18px;border-top:1px solid var(--paper-line);vertical-align:top;
+}
+table.recipe tr:first-child td{border-top:none;}
+table.recipe .cmp{font-weight:600;color:var(--text);}
+table.recipe .cmp .formula{color:var(--text-dim);font-weight:500;}
+table.recipe .val{font-family:"IBM Plex Mono",monospace;font-weight:500;white-space:nowrap;}
+
+.card-note{
+  padding:12px 18px;background:rgba(223,71,27,.07);
+  border-top:1.5px solid var(--paper-line);
+  font-size:13.5px;color:#8a3414;display:flex;gap:8px;align-items:flex-start;
+}
+.card-note svg{width:15px;height:15px;flex:none;margin-top:2px;}
+.card-note b{color:var(--cheek);}
+
+/* ---------- Protocol steps ---------- */
+.banner{
+  display:flex;gap:11px;align-items:flex-start;
+  background:#fbeecb;border:1.5px solid #e8cf85;border-left:4px solid var(--crest);
+  border-radius:11px;padding:14px 16px;margin-bottom:24px;font-size:14px;color:#6b561a;
+}
+.banner svg{width:18px;height:18px;flex:none;margin-top:1px;color:var(--crest-deep);}
+.banner b{color:#5a4712;}
+
+.steps{list-style:none;margin:0;padding:0;counter-reset:step;max-width:760px;}
+.step{
+  position:relative;padding:0 0 22px 56px;counter-increment:step;
+}
+.step::before{
+  content:counter(step,decimal-leading-zero);
+  position:absolute;left:0;top:0;
+  width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;
+  background:var(--ink-soft);color:var(--crest);
+}
+.step::after{ /* connector line */
+  content:"";position:absolute;left:18.5px;top:38px;bottom:6px;width:1.5px;
+  background:var(--paper-line);
+}
+.step:last-child::after{display:none;}
+.step h4{
+  margin:7px 0 5px;font-family:"Bricolage Grotesque",sans-serif;
+  font-weight:700;font-size:16px;color:var(--text);
+}
+.step p{margin:0;color:var(--text);font-size:14.5px;}
+.step .meta{
+  display:inline-block;margin-top:7px;font-family:"IBM Plex Mono",monospace;
+  font-size:12.5px;font-weight:500;color:var(--cheek);
+  background:rgba(223,71,27,.08);padding:3px 9px;border-radius:6px;
+}
+
+/* ---------- Empty state ---------- */
+.empty{
+  text-align:center;padding:70px 20px;color:var(--text-dim);
+}
+.empty .go{
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:64px;color:var(--aura);opacity:.32;line-height:1;margin-bottom:6px;
+}
+.empty p{margin:0;font-size:15px;}
+
+/* ---------- Footer ---------- */
+.foot{
+  max-width:1040px;margin:0 auto;padding:22px;color:var(--text-inv-dim);
+  font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.foot .mono{color:var(--crest);}
+
+/* ---------- Responsive ---------- */
+@media (max-width:680px){
+  .appbar-inner{padding:14px 16px;}
+  .tabs{margin-left:0;width:100%;}
+  .tab{flex:1;text-align:center;}
+  .wrap{padding:24px 16px 48px;}
+  .field{min-width:0;width:100%;}
+  .exp-head h2{font-size:26px;}
+  .cards{grid-template-columns:1fr;}
+  .appbar::before{font-size:110px;right:-4%;}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+
+<!-- ============================ APP BAR ============================ -->
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="logo" id="logo"></div>
+    <div class="brand">
+      <h1><span class="gly">Gly</span><span class="cck">Cockatiel</span></h1>
+      <span class="tag">Lab Bench Reference</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab active" data-view="reagents" role="tab" aria-selected="true">Reagent Prep</button>
+      <button class="tab" data-view="protocol" role="tab" aria-selected="false">Protocols</button>
+      <button class="tab" data-view="fractionation" role="tab" aria-selected="false">Fractionation</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================ SHEET ============================ -->
+<main class="sheet">
+  <div class="wrap">
+
+    <!-- Experiment selector (shared across both views) -->
+    <div class="selector">
+      <div class="field">
+        <label for="expSelect" id="selLabel">Select experiment</label>
+        <div class="select-shell">
+          <select id="expSelect" aria-labelledby="selLabel"></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rendered content drops in here -->
+    <div id="content"></div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <span>GlyCockatiel — personal lab reference. Always confirm against your own validated SOP.</span>
+    <span class="mono">ゴ・ゴ・ゴ</span>
+  </div>
+</footer>
+
+
+<!-- ============================ EXPERIMENT DATA ============================
+     One file per experiment. To add a new protocol: create a file in
+     experiments/ then add ONE <script> line below. See CLAUDE.md. -->
+<script src="experiments/pngase-f.js"></script>
+<script src="experiments/proteinase-k.js"></script>
+<script src="experiments/bovine-lactoferrin-pk.js"></script>
+
+<!-- ============================ RENDERER ============================
+     Builds the page from window.EXPERIMENTS. You should not need to edit
+     anything below. -->
+<script>
+const ICONS = {
+  pin:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v5M12 18h.01"/></svg>',
+  note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>'
+};
+
+const state = { view:"reagents", exp:Object.keys(EXPERIMENTS)[0] || null };
+const $ = (id)=>document.getElementById(id);
+
+/* esc() keeps text safe; we deliberately allow <b> in notes only, so notes
+   are inserted as-is (they're authored by you, not by users). */
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+
+function viewHasData(exp, view){
+  if(view==="reagents")      return !!(exp.reagents && exp.reagents.buffers && exp.reagents.buffers.length);
+  if(view==="protocol")      return !!(exp.protocol && exp.protocol.steps && exp.protocol.steps.length);
+  if(view==="fractionation") return !!(exp.fractionation && exp.fractionation.methods && exp.fractionation.methods.length);
+  return true;
+}
+function experimentsForView(view){
+  return Object.keys(EXPERIMENTS).filter(k=>viewHasData(EXPERIMENTS[k], view));
+}
+function buildOptions(){
+  const sel = $("expSelect");
+  const keys = experimentsForView(state.view);
+  if(!keys.length){ sel.innerHTML = '<option>No experiments yet</option>'; sel.disabled=true; return; }
+  sel.disabled = false;
+  if(!keys.includes(state.exp)) state.exp = keys[0];
+  sel.innerHTML = keys.map(k=>`<option value="${k}">${esc(EXPERIMENTS[k].name)}</option>`).join("");
+  sel.value = state.exp;
+}
+
+function renderReagents(exp){
+  const r = exp.reagents;
+  if(!r || !r.buffers || !r.buffers.length){
+    return emptyBlock("No reagent recipes added for this experiment yet.");
+  }
+  const locChip = r.location ? `<div class="chip">${ICONS.pin}<span class="lab">Stored</span> ${esc(r.location)}</div>` : "";
+  const countChip = `<div class="chip">${ICONS.flask}<span class="lab">Stocks</span> ${r.buffers.length}</div>`;
+
+  const cards = r.buffers.map(b=>{
+    const badges =
+      (b.stock ? `<span class="badge stock">${esc(b.stock)}</span>` : "") +
+      (b.totalVolume ? `<span class="badge vol">${esc(b.totalVolume)}</span>` : "");
+    const rows = b.components.map(c=>`
+      <tr>
+        <td class="cmp">${esc(c.name)}${c.formula?` <span class="formula mono">${esc(c.formula)}</span>`:""}</td>
+        <td class="val">${esc(c.finalConc||"—")}</td>
+        <td class="val num">${esc(c.amount||"—")}</td>
+      </tr>`).join("");
+    const note = b.note ? `<div class="card-note">${ICONS.note}<div>${b.note}</div></div>` : "";
+    return `
+      <article class="card">
+        <div class="card-top">
+          <h3 class="name">${esc(b.name)}</h3>
+          <div class="badges">${badges}</div>
+        </div>
+        <table class="recipe">
+          <thead><tr><th>Component</th><th>Final conc.</th><th class="num">Amount</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        ${note}
+      </article>`;
+  }).join("");
+
+  return `
+    <div class="chip-row">${countChip}${locChip}</div>
+    <div class="cards" style="margin-top:18px">${cards}</div>`;
+}
+
+function renderProtocol(exp){
+  const p = exp.protocol;
+  if(!p || !p.steps || !p.steps.length){
+    return emptyBlock("No protocol added for this experiment yet.");
+  }
+  const banner = p.note ? `<div class="banner">${ICONS.warn}<div>${p.note}</div></div>` : "";
+  const steps = p.steps.map(s=>`
+    <li class="step">
+      <h4>${esc(s.title)}</h4>
+      <p>${esc(s.text)}</p>
+      ${s.meta?`<span class="meta">${esc(s.meta)}</span>`:""}
+    </li>`).join("");
+  return `${banner}<ol class="steps">${steps}</ol>`;
+}
+
+function gradientFigure(m){
+  const W=560,H=240,L=48,R=18,T=22,B=42,tMax=60;
+  const pw=W-L-R, ph=H-T-B;
+  const x=t=>L+(t/tMax)*pw, y=a=>T+(1-a/100)*ph;
+  let grid="";
+  [0,25,50,75,100].forEach(v=>{
+    grid+=`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="var(--paper-line)" stroke-width="1"/>`+
+          `<text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--text-dim)">${v}</text>`;
+  });
+  let xt="";
+  for(let t=0;t<=tMax;t+=10){
+    xt+=`<line x1="${x(t)}" y1="${T}" x2="${x(t)}" y2="${T+ph}" stroke="var(--paper-line)" stroke-width="1" opacity=".5"/>`+
+        `<text x="${x(t)}" y="${T+ph+18}" text-anchor="middle" font-size="11" fill="var(--text-dim)">${t}</text>`;
+  }
+  let shade="";
+  if(m.collect){
+    const sx=x(m.collect.from), sw=x(m.collect.to)-x(m.collect.from);
+    shade=`<rect x="${sx}" y="${T}" width="${sw}" height="${ph}" fill="var(--aura)" opacity=".13"/>`+
+          `<text x="${sx+sw/2}" y="${T+12}" text-anchor="middle" font-size="10" fill="var(--aura)">collect</text>`;
+  }
+  const pts=m.gradient.map(p=>`${x(p.t)},${y(p.a)}`).join(" ");
+  const dots=m.gradient.map(p=>`<circle cx="${x(p.t)}" cy="${y(p.a)}" r="3.5" fill="var(--cheek)" stroke="var(--paper-2)" stroke-width="1.5"/>`).join("");
+  return `<div class="fig" style="margin:2px 0 4px">`+
+    `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Gradient figure for ${esc(m.name||"")}">`+
+    `${shade}${grid}${xt}`+
+    `<polyline points="${pts}" fill="none" stroke="var(--cheek)" stroke-width="2.5" stroke-linejoin="round"/>`+
+    `${dots}`+
+    `<text x="${L}" y="14" font-size="11" font-weight="600" fill="var(--text-dim)">% A (${esc(m.solventA||"")})</text>`+
+    `<text x="${W-R}" y="${H-6}" text-anchor="end" font-size="11" fill="var(--text-dim)">time (min)</text>`+
+    `</svg></div>`;
+}
+
+function renderFractionation(exp){
+  const f=exp.fractionation;
+  if(!f||!f.methods||!f.methods.length){
+    return emptyBlock("No fractionation added for this experiment yet.");
+  }
+  const banner=f.note?`<div class="banner">${ICONS.warn}<div>${f.note}</div></div>`:"";
+  const cards=f.methods.map(m=>{
+    const chips=[
+      m.column?`<div class="chip">${ICONS.flask}<span class="lab">Column</span> ${esc(m.column)}</div>`:"",
+      m.solventA?`<div class="chip"><span class="lab">A</span> ${esc(m.solventA)}</div>`:"",
+      m.solventB?`<div class="chip"><span class="lab">B</span> ${esc(m.solventB)}</div>`:"",
+      m.collectText?`<div class="chip">${ICONS.note}<span class="lab">Collect</span> ${esc(m.collectText)}</div>`:""
+    ].join("");
+    const badge=m.tag?`<span class="badge stock">${esc(m.tag)}</span>`:"";
+    const cap=m.gradientText?`<div class="card-note">${ICONS.note}<div><b>Gradient</b> &mdash; ${esc(m.gradientText)}</div></div>`:"";
+    return `<article class="card">`+
+      `<div class="card-top"><h3 class="name">${esc(m.name)}</h3><div class="badges">${badge}</div></div>`+
+      `<div class="chip-row" style="margin:4px 0 14px">${chips}</div>`+
+      `${gradientFigure(m)}${cap}</article>`;
+  }).join("");
+  return `${banner}<div style="display:grid;gap:18px;margin-top:18px">${cards}</div>`;
+}
+
+function emptyBlock(msg){
+  return `<div class="empty"><div class="go">ゴ…</div><p>${esc(msg)}</p></div>`;
+}
+
+function render(){
+  const exp = EXPERIMENTS[state.exp];
+  const content = $("content");
+  if(!exp){ content.innerHTML = emptyBlock("Add an experiment in the EXPERIMENTS data block to begin."); return; }
+
+  const head = `
+    <div class="exp-head">
+      <h2>${esc(exp.name)}</h2>
+      ${exp.subtitle?`<p class="sub">${esc(exp.subtitle)}</p>`:""}
+    </div>`;
+
+  const VIEWS = { reagents: renderReagents, protocol: renderProtocol, fractionation: renderFractionation };
+  const LABELS = { reagents: "Reagent prep for", protocol: "Protocol for", fractionation: "Fractionation for" };
+  content.innerHTML = head + (VIEWS[state.view] || renderReagents)(exp);
+  $("selLabel").textContent = LABELS[state.view] || "";
+}
+
+/* ---- wire up controls ---- */
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-selected","false");});
+    btn.classList.add("active");btn.setAttribute("aria-selected","true");
+    state.view = btn.dataset.view;
+    buildOptions();
+    render();
+  });
+});
+$("expSelect").addEventListener("change",e=>{ state.exp=e.target.value; render(); });
+
+
+/* ---- boot ---- */
+buildOptions();
+render();
+</script>
+</body>
+</html>
